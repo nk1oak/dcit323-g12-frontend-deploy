@@ -21,3 +21,17 @@ export interface Notice {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface Comment {
+  _id: string;
+  notice: string;                                 // id of the notice it belongs to
+  author: { _id: string; name: string } | string; // full author, or just their id
+  text: string;
+  createdAt: string;
+}
+
+export interface Bookmark {
+  _id: string;
+  notice: Notice; // the saved notice
+  createdAt: string;
+}
