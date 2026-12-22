@@ -26,24 +26,24 @@ function Home() {
 function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
+  <Route element={<Layout />}>
+    <Route path="/" element={<Home />} />
+    <Route path="/login" element={<LoginPage />} />
+    <Route path="/register" element={<RegisterPage />} />
 
-        {/* Authenticated routes */}
-        <Route path="/bookmarks" element={<BookmarksPage />} />
-          {/* Add /bookmarks or other member routes here */}
-        </Route>
+    {/* Authenticated routes */}
+    <Route element={<ProtectedRoute />}>
+      <Route path="/bookmarks" element={<BookmarksPage />} />
+    </Route>
 
-        {/* Staff & admin routes */}
-        <Route element={<ProtectedRoute roles={["staff", "admin"]} />}>
-          {/* Add /notices/new or edit routes here */}
-        </Route>
+    {/* Staff & admin routes */}
+    <Route element={<ProtectedRoute roles={["staff", "admin"]} />}>
+      {/* Add /notices/new or edit routes here */}
+    </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Route>
-    </Routes>
+    <Route path="*" element={<Navigate to="/" replace />} />
+  </Route>
+</Routes>
   );
 }
 
