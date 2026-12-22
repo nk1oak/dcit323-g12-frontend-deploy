@@ -3,6 +3,7 @@ import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import BookmarksPage from "./pages/BookmarksPage";
 import { useAuth } from "./hooks/useAuth";
 
 function Home() {
@@ -31,7 +32,7 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
 
         {/* Authenticated routes */}
-        <Route element={<ProtectedRoute />}>
+        <Route path="/bookmarks" element={<BookmarksPage />} />
           {/* Add /bookmarks or other member routes here */}
         </Route>
 
