@@ -5,6 +5,8 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import BookmarksPage from "./pages/BookmarksPage";
 import { useAuth } from "./hooks/useAuth";
+import NoticesList from "./pages/NoticesList";
+import NoticeDetail from "./pages/NoticeDetail";
 
 function Home() {
   const { user } = useAuth();
@@ -26,24 +28,26 @@ function Home() {
 function App() {
   return (
     <Routes>
-  <Route element={<Layout />}>
-    <Route path="/" element={<Home />} />
-    <Route path="/login" element={<LoginPage />} />
-    <Route path="/register" element={<RegisterPage />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/notices" element={<NoticesList />} />
+        <Route path="/notices/:id" element={<NoticeDetail />} />
 
-    {/* Authenticated routes */}
-    <Route element={<ProtectedRoute />}>
-      <Route path="/bookmarks" element={<BookmarksPage />} />
-    </Route>
+        {/* Authenticated routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/bookmarks" element={<BookmarksPage />} />
+        </Route>
 
-    {/* Staff & admin routes */}
-    <Route element={<ProtectedRoute roles={["staff", "admin"]} />}>
-      {/* Add /notices/new or edit routes here */}
-    </Route>
+        {/* Staff & admin routes */}
+        <Route element={<ProtectedRoute roles={["staff", "admin"]} />}>
+          {/* Add /notices/new or edit routes here */}
+        </Route>
 
-    <Route path="*" element={<Navigate to="/" replace />} />
-  </Route>
-</Routes>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
   );
 }
 

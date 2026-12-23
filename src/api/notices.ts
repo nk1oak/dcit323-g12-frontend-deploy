@@ -18,3 +18,7 @@ export async function fetchNotices(filters: NoticeFilters = {}) {
   );
   return data;
 }
+export async function fetchNotice(id: string) {
+  const { data } = await api.get<{ notice: Notice }>(`/api/notices/${id}`);
+  return data.notice;
+}
