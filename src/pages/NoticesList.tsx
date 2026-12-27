@@ -24,6 +24,13 @@ export default function NoticesList() {
     <section>
       <h1 className="text-2xl font-bold text-slate-900">All Notices</h1>
 
+      <Link
+      to="/notices/new"
+      className="rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-900 dark:hover:bg-teal-400"
+    >
+      + Post a notice
+      </Link>
+
       {loading && <p className="mt-6 text-slate-600">Loading notices…</p>}
       {error && (
         <p role="alert" className="mt-6 text-red-600">

@@ -7,6 +7,7 @@ import BookmarksPage from "./pages/BookmarksPage";
 import { useAuth } from "./hooks/useAuth";
 import NoticesList from "./pages/NoticesList";
 import NoticeDetail from "./pages/NoticeDetail";
+import NoticeForm from './pages/NoticeForm';
 
 function Home() {
   const { user } = useAuth();
@@ -33,6 +34,8 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/notices" element={<NoticesList />} />
+        <Route path="/notices/new" element={<NoticeForm />} />
+        <Route path="/notices/:id/edit" element={<NoticeForm />} />
         <Route path="/notices/:id" element={<NoticeDetail />} />
 
         {/* Authenticated routes */}

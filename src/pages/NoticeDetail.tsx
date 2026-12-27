@@ -62,6 +62,10 @@ export default function NoticeDetail() {
             <p className="mt-6 whitespace-pre-line text-slate-700">{notice.content}</p>
             <div className="mt-6">
               <BookmarkButton noticeId={notice._id} showLabel />
+
+              <Link to={`/notices/${notice._id}/edit`} className="text-teal-700 underline dark:text-teal-500">
+              Edit
+              </Link>
             </div>
           </article>
 
