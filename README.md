@@ -13,7 +13,7 @@ Digital Campus Notice Board is a web app where campus notices are posted, manage
 | Name | Student ID | What I worked on |
 | ---- | ---------- | ---------------- |
 | Ahlijah Edgar (group leader) | 22385286 | _e.g. auth pages, protected routes_ |
-| Asiedu Nana Kwame Asamani | 22368879 | _e.g. dashboard_ |
+| Asiedu Nana Kwame Asamani | 22368879 | Notices API helpers & TypeScript types, responsive layout & navbar, protected routes, Vercel deployment |
 | Emmanuel Tettey Partey | 22402985 | _e.g. notice pages_ |
 | John Kwesi Boateng | 22408668 | Frontend repo setup (Vite, TypeScript, Tailwind), folder structure, API client |
 | Renny Abbey Mensah | 22304259 | _e.g. shared components, responsive layout_ |
